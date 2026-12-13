@@ -1,0 +1,150 @@
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { useEffect, useState, type PointerEvent } from "react";
+import { projects, type Project } from "../data/portfolio";
+import { ProjectArtwork } from "./ProjectArtwork";
+
+export function ProjectGallery() {
+  const [cursorVisible, setCursorVisible] = useState(false);
+  const [selected, setSelected] = useState<Project | null>(null);
+  const reduceMotion = useReducedMotion();
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+  const springX = useSpring(cursorX, { stiffness: 550, damping: 38, mass: 0.35 });
+  const springY = useSpring(cursorY, { stiffness: 550, damping: 38, mass: 0.35 });
+
+  useEffect(() => {
+    if (!selected) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [selected]);
+
+  const moveCursor = (event: PointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType !== "mouse") return;
+    cursorX.set(event.clientX);
+    cursorY.set(event.clientY);
+  };
+
+  return (
+    <>
+      <div className="projects-grid">
+        {projects.map((project, index) => (
+          <motion.article
+            className={`project-card project-card--${index + 1}`}
+            key={project.title}
+            initial={reduceMotion ? false : { opacity: 0, y: 70 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.85,
+              delay: reduceMotion ? 0 : (index % 2) * 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <button
+              type="button"
+              className="project-card__button"
+              aria-label={`Ver proyecto ${project.title}`}
+              onClick={() => setSelected(project)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setCursorVisible(true);
+              }}
+              onPointerMove={moveCursor}
+              onPointerLeave={() => setCursorVisible(false)}
+            >
+              <div className="project-card__media">
+                <ProjectArtwork project={project} index={index} />
+                <span className="project-card__open">
+                  <ArrowUpRight size={20} />
+                </span>
+              </div>
+              <div className="project-card__info">
+                <div>
+                  <span className="project-card__index">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{project.title}</h3>
+                </div>
+                <span className="project-card__tag">{project.category}</span>
+              </div>
+            </button>
+          </motion.article>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {cursorVisible && !reduceMotion && (
+          <motion.div
+            className="project-cursor"
+            aria-hidden="true"
+            style={{ x: springX, y: springY }}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            Ver <ArrowUpRight size={20} strokeWidth={1.7} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            className="project-modal"
+            role="presentation"
+            onClick={() => setSelected(null)}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="project-modal__panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-dialog-title"
+              onClick={(event) => event.stopPropagation()}
+              initial={reduceMotion ? false : { opacity: 0, y: 45, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30, scale: 0.98 }}
+              transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <button
+                className="project-modal__close"
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Cerrar proyecto"
+                autoFocus
+              >
+                <X size={22} />
+              </button>
+              <ProjectArtwork project={selected} index={projects.indexOf(selected)} expanded />
+              <div className="project-modal__content">
+                <span className="project-card__tag">{selected.category}</span>
+                <h3 id="project-dialog-title">{selected.title}</h3>
+                <p>{selected.description}</p>
+                <a
+                  href={`mailto:diproyectoscom@gmail.com?subject=Hablemos sobre ${selected.title}`}
+                >
+                  Conversemos <ArrowRight size={18} />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
