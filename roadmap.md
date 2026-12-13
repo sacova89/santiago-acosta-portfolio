@@ -1,5 +1,6 @@
 # Portfolio roadmap
 
-- [x] Build the dark editorial design system and responsive page structure.
-- [x] Add the animated circuit, project reveals, cursor bubble, counters, marquee, and magnetic contact link.
-- [x] Add Spanish metadata and verify desktop, mobile, reduced motion, and navigation.
+- [x] Replace all portfolio claims with supplied CV facts while preserving current visuals and animations.
+- [x] Add animated experience timeline, grouped skills, education and languages.
+- [x] Add CV placeholder link, project-role placeholders, SEO and branded favicon.
+- [x] Verify factual data, desktop/mobile interactions, and reduced motion.

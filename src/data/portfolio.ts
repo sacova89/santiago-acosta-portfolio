@@ -1,3 +1,5 @@
+import { skillGroups } from "./cv";
+
 export type Project = {
   title: string;
   category: "Render" | "Web" | "Gráfica" | "Diseño industrial" | "Marca";
@@ -12,55 +14,45 @@ export const projects: Project[] = [
   {
     title: "Tienda Specialized · Pereira",
     category: "Render",
-    description: "Visualización y render 3D para una experiencia comercial con carácter.",
+    description: "Render",
     art: "specialized",
   },
   {
     title: "Optimum Ergo",
     category: "Web",
-    description: "Diseño y desarrollo web con foco en claridad, rendimiento y experiencia.",
+    description: "Web · Empresa de ergonomía",
     art: "optimum",
   },
   {
     title: "HR Software Finder",
     category: "Web",
-    description: "Una experiencia digital estructurada para hacer simple la búsqueda de software.",
+    description: "Web · Software de RRHH",
     art: "hr",
   },
   {
     title: "GreenRiver Technology World",
     category: "Web",
-    description: "Diseño y desarrollo de una presencia digital para tecnología e innovación.",
+    description: "Web",
     art: "greenriver",
   },
   {
     title: "Specialized · Gráfica para vitrina",
     category: "Gráfica",
-    description: "Gráfica comercial pensada para dialogar con el espacio y la marca.",
+    description: "Gráfica para vitrina",
     art: "vitrina",
   },
   {
     title: "Patprimo · Montaje de mobiliario",
     category: "Diseño industrial",
-    description: "Diseño y montaje de mobiliario comercial, de la forma a la materialidad.",
+    description: "Montaje de mobiliario",
     art: "patprimo",
   },
   {
     title: "Kool Kats",
     category: "Marca",
-    description: "Identidad visual y dirección de arte con una personalidad inconfundible.",
+    description: "Marca",
     art: "koolkats",
   },
 ];
 
-export const skills = [
-  "WordPress",
-  "Elementor",
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "Figma",
-  "Render 3D",
-  "Diseño industrial",
-  "SEO",
-];
+export const skills = skillGroups.flatMap((group) => group.items);

@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useState, type PointerEvent } from "react";
 import { projects, type Project } from "../data/portfolio";
 import { ProjectArtwork } from "./ProjectArtwork";
+import { Button } from "./ui/button";
 
 export function ProjectGallery() {
   const [cursorVisible, setCursorVisible] = useState(false);
@@ -55,9 +56,10 @@ export function ProjectGallery() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <button
+            <Button
               type="button"
-              className="project-card__button"
+              variant="ghost"
+              className="project-card__button h-auto whitespace-normal rounded-none shadow-none"
               aria-label={`Ver proyecto ${project.title}`}
               onClick={() => setSelected(project)}
               onPointerEnter={(event) => {
@@ -79,7 +81,7 @@ export function ProjectGallery() {
                 </div>
                 <span className="project-card__tag">{project.category}</span>
               </div>
-            </button>
+            </Button>
           </motion.article>
         ))}
       </div>
@@ -121,20 +123,22 @@ export function ProjectGallery() {
               exit={{ opacity: 0, y: 30, scale: 0.98 }}
               transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <button
-                className="project-modal__close"
+              <Button
+                variant="ghost"
+                className="project-modal__close p-0 shadow-none"
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Cerrar proyecto"
                 autoFocus
               >
                 <X size={22} />
-              </button>
+              </Button>
               <ProjectArtwork project={selected} index={projects.indexOf(selected)} expanded />
               <div className="project-modal__content">
                 <span className="project-card__tag">{selected.category}</span>
                 <h3 id="project-dialog-title">{selected.title}</h3>
                 <p>{selected.description}</p>
+                <p>Mi rol: [por completar]</p>
                 <a
                   href={`mailto:diproyectoscom@gmail.com?subject=Hablemos sobre ${selected.title}`}
                 >

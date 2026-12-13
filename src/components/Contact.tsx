@@ -46,10 +46,10 @@ export function Contact() {
       aria-labelledby="contact-title"
     >
       <Reveal className="section-kicker">
-        <span>03</span>
+        <span>06</span>
         <span>Contacto</span>
         <span className="section-kicker__line" />
-        <span>Una buena conversación empieza aquí</span>
+        <span>WordPress · Elementor</span>
       </Reveal>
 
       <Reveal>
@@ -61,7 +61,7 @@ export function Contact() {
       </Reveal>
 
       <Reveal className="contact__email-wrap" delay={0.12}>
-        <span className="contact__label">Cuéntame tu idea</span>
+        <span className="contact__label">Disponible para proyectos WordPress y Elementor</span>
         <MagneticEmail />
       </Reveal>
 
@@ -91,7 +91,7 @@ export function Footer() {
   return (
     <footer className="footer page-shell">
       <p>© 2026 Santiago Acosta · Bogotá, Colombia</p>
-      <p className="footer__note">Forma, función y un poco de obsesión.</p>
+      <p className="footer__note">Frontend Web Developer | WordPress Developer</p>
       <a href="#inicio" aria-label="Volver al inicio">
         Volver arriba <ArrowUp size={16} />
       </a>

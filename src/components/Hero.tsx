@@ -6,9 +6,11 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, ArrowDownRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { useRef, type PointerEvent } from "react";
 import { CircuitMark } from "./CircuitMark";
+import { identity } from "../data/cv";
+import { Button } from "./ui/button";
 
 const titleWords = [
   { word: "Diseño", accent: false, line: 1 },
@@ -69,8 +71,7 @@ export function Hero() {
             transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.25 }}
           >
             <span className="eyebrow__line" />
-            Frontend web developer
-            <span className="hero__eyebrow-detail">WordPress / Elementor</span>
+            {identity.title}
           </motion.div>
 
           <h1 className="hero__title" id="hero-title" aria-label="Diseño que se conecta.">
@@ -107,14 +108,22 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 1.05 }}
           >
-            <p>
-              Desarrollador Frontend WordPress
-              <br /> con ojo de diseñador industrial
-            </p>
-            <a className="button-primary" href="#trabajo">
-              Ver mi trabajo
-              <ArrowDownRight size={20} strokeWidth={1.8} />
-            </a>
+            <div className="hero__identity">
+              <p className="hero__name">{identity.name}</p>
+              <p>{identity.subtitle}</p>
+            </div>
+            <div className="hero__actions">
+              <Button asChild className="button-primary h-auto shadow-none">
+                <a href="#trabajo">
+                  Ver mi trabajo <ArrowDownRight size={20} strokeWidth={1.8} />
+                </a>
+              </Button>
+              <Button asChild variant="link" className="hero__cv-link">
+                <a href={identity.cvHref} download>
+                  Descargar CV <Download size={18} />
+                </a>
+              </Button>
+            </div>
           </motion.div>
         </div>
 
@@ -126,7 +135,7 @@ export function Hero() {
             <div className="hero__circuit-orbit" aria-hidden="true" />
             <CircuitMark />
             <span className="hero__circuit-caption" aria-hidden="true">
-              FORMA + FUNCIÓN
+              WORDPRESS + ELEMENTOR
             </span>
           </motion.div>
         </motion.div>
@@ -148,7 +157,7 @@ export function Hero() {
             <ArrowDown size={17} />
           </span>
         </a>
-        <span className="hero__discipline">Diseño industrial × Código</span>
+        <span className="hero__discipline">Diseño Industrial × Frontend</span>
       </motion.div>
     </section>
   );

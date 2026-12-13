@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Experience, Skills, Education } from "../components/CvSections";
 import { About } from "../components/About";
 import { CircuitMark } from "../components/CircuitMark";
 import { Contact, Footer } from "../components/Contact";
@@ -11,21 +12,26 @@ import { Reveal } from "../components/Reveal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Santiago Acosta — Frontend Web Developer" },
+      { title: "Santiago Acosta · Frontend Web Developer WordPress · Bogotá" },
       {
         name: "description",
         content:
-          "Portafolio de Santiago Acosta, desarrollador Frontend WordPress y Elementor en Bogotá. Diseño web con mirada industrial.",
+          "Santiago Andrés Acosta Covaleda, Frontend Web Developer especializado en WordPress y Elementor en Bogotá, con más de 4 años de experiencia y formación en Diseño Industrial.",
       },
-      { property: "og:title", content: "Santiago Acosta — Diseño que se conecta" },
+      {
+        property: "og:title",
+        content: "Santiago Acosta · Frontend Web Developer WordPress · Bogotá",
+      },
       {
         property: "og:description",
         content:
-          "Desarrollo Frontend WordPress con ojo de diseñador industrial. Proyectos web, render 3D, mobiliario y marca.",
+          "Frontend Web Developer especializado en WordPress y Elementor, con formación en Diseño Industrial. Experiencia, proyectos y contacto en Bogotá.",
       },
+      { property: "og:url", content: "https://santiago-acosta-portfolio.lovable.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://santiago-acosta-portfolio.lovable.app/" }],
   }),
   component: Index,
 });
@@ -67,10 +73,9 @@ function Index() {
             </Reveal>
             <Reveal className="work__intro" delay={0.12}>
               <p>
-                Una selección de proyectos donde el diseño digital, el espacio y la identidad se
-                encuentran.
+                Tienda Specialized · Pereira, Optimum Ergo, HR Software Finder, GreenRiver
+                Technology World, Specialized · Gráfica para vitrina, Patprimo y Kool Kats.
               </p>
-              <span>2019 — 2026</span>
             </Reveal>
           </div>
           <ProjectGallery />
@@ -78,6 +83,9 @@ function Index() {
 
         <Marquee />
         <About />
+        <Experience />
+        <Skills />
+        <Education />
         <CircuitDivider />
         <Contact />
       </main>

@@ -32,3 +32,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The portfolio is a single-page, client-side React experience with no backend dependency; keep project content data-driven and use framer-motion for interaction and reveal animation so the editorial sections stay composable.
+
+- Keep CV identity, counters, experience, grouped skills, education and languages in the browser-safe CV data module, rendered through existing reveal components; this keeps factual updates consistent and preserves the single-page animation system.

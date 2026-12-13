@@ -9,6 +9,7 @@ import {
 import { ArrowDownRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Reveal } from "./Reveal";
+import { identity, stats } from "../data/cv";
 
 function Counter({ to, prefix = "" }: { to: number; prefix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -42,7 +43,7 @@ export function About() {
         <span>02</span>
         <span>Sobre mí</span>
         <span className="section-kicker__line" />
-        <span>Perfil híbrido</span>
+        <span>Diseño Industrial · Frontend</span>
       </Reveal>
 
       <div className="about__heading-grid">
@@ -55,9 +56,9 @@ export function About() {
         <Reveal className="about__side-note" delay={0.15}>
           <ArrowDownRight size={30} strokeWidth={1.2} />
           <p>
-            Diseñar es entender
+            Diseño Industrial
             <br />
-            cómo se conectan las cosas.
+            WordPress y Elementor
           </p>
         </Reveal>
       </div>
@@ -69,44 +70,17 @@ export function About() {
           <span className="about__manifesto-mark about__manifesto-mark--accent">FE</span>
         </Reveal>
         <Reveal className="about__copy" delay={0.1}>
-          <p>
-            Vengo del diseño industrial: del mobiliario, el render y la materialidad. Después de
-            trabajar con
-            <strong> Morphosis/PASH</strong> y como director de diseño en{" "}
-            <strong>GreenRiver</strong>, llevé esa forma de pensar al frontend.
-          </p>
-          <p>
-            Hoy construyo sitios en WordPress y Elementor donde estructura, estética y funcionalidad
-            trabajan juntas. La misma obsesión de siempre: que cada pieza tenga un propósito.
-          </p>
+          <p>{identity.profile}</p>
         </Reveal>
       </div>
 
       <div className="stats-grid">
-        <Reveal className="stat" delay={0}>
-          <Counter to={4} prefix="+" />
-          <p>
-            años en
-            <br />
-            WordPress / Elementor
-          </p>
-        </Reveal>
-        <Reveal className="stat" delay={0.1}>
-          <Counter to={10} prefix="+" />
-          <p>
-            años diseñando
-            <br />
-            objetos y experiencias
-          </p>
-        </Reveal>
-        <Reveal className="stat" delay={0.2}>
-          <Counter to={2024} />
-          <p>
-            Solvo Global · Mirai
-            <br />
-            Frontend Web Developer
-          </p>
-        </Reveal>
+        {stats.map((stat, index) => (
+          <Reveal className="stat" delay={index * 0.1} key={stat.value}>
+            <Counter to={stat.value} prefix="+" />
+            <p>{stat.label}</p>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
