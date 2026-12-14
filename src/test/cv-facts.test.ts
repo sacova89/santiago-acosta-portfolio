@@ -28,8 +28,18 @@ describe("Verified CV facts", () => {
       "Jun–Dic 2023",
     ]);
   });
-  it("retains exactly seven supplied projects", () => {
-    expect(projects).toHaveLength(7);
+  it("shows six selected projects with completed contributions", () => {
+    expect(projects).toHaveLength(6);
+    expect(projects.some(({ title }) => title.toLowerCase().includes("vitrina"))).toBe(false);
+    expect(projects.every(({ role }) => role.trim().length > 0)).toBe(true);
+    expect(projects.map(({ role }) => role)).not.toContain("[por completar]");
+    expect(projects.find(({ art }) => art === "specialized")?.role).toBe(
+      "Modelado y renderizado 3D de tiendas y mobiliario.",
+    );
+    expect(projects.find(({ art }) => art === "optimum")?.role).toBe(
+      "Diseño web y migración de información a Elementor.",
+    );
+    expect(projects.find(({ art }) => art === "hr")?.role).toBe("Diseño e implementación web.");
   });
   it("uses only the supplied technologies in both skill views", () => {
     const supplied = [

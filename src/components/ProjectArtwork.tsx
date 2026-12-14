@@ -5,7 +5,6 @@ const artworkWords: Record<Project["art"], string> = {
   optimum: "OPTIMUM",
   hr: "HR / FINDER",
   greenriver: "GREENRIVER",
-  vitrina: "VITRINA",
   patprimo: "PATPRIMO",
   koolkats: "KOOL KATS",
 };

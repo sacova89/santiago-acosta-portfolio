@@ -75,8 +75,7 @@ function Index() {
             </Reveal>
             <Reveal className="work__intro" delay={0.12}>
               <p>
-                Tienda Specialized · Pereira, Optimum Ergo, HR Software Finder, GreenRiver
-                Technology World, Specialized · Gráfica para vitrina, Patprimo y Kool Kats.
+                Proyectos seleccionados de visualización 3D, diseño y desarrollo web e industria.
               </p>
             </Reveal>
           </div>

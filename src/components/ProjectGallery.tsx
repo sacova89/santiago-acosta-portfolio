@@ -138,7 +138,10 @@ export function ProjectGallery() {
                 <span className="project-card__tag">{selected.category}</span>
                 <h3 id="project-dialog-title">{selected.title}</h3>
                 <p>{selected.description}</p>
-                <p>Mi rol: [por completar]</p>
+                <div className="project-modal__role">
+                  <span>Mi aporte</span>
+                  <p>{selected.role}</p>
+                </div>
                 <a
                   href={`mailto:diproyectoscom@gmail.com?subject=Hablemos sobre ${selected.title}`}
                 >
