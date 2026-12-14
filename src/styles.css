@@ -694,11 +694,76 @@
   letter-spacing: 0.15em;
 }
 
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.project-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  border: 1px solid var(--line);
+  padding: 0.75rem 0.95rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.project-filter:hover {
+  border-color: var(--line-strong);
+  color: var(--text-soft);
+}
+
+.project-filter:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: 3px;
+}
+
+.project-filter--active,
+.project-filter--active:hover {
+  border-color: var(--mustard);
+  background: var(--mustard);
+  color: var(--petrol);
+}
+
+.project-filter__count {
+  font-size: 0.58rem;
+  opacity: 0.72;
+}
+
+.projects-section-heading {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.projects-section-heading h3 {
+  margin: 0;
+  color: var(--text-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(4rem, 7vw, 7rem) clamp(1.25rem, 2.5vw, 2.5rem);
-  margin-top: clamp(4rem, 8vw, 8rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.projects-grid[data-count="3"] .project-card:last-child {
+  grid-column: span 7;
 }
 
 .project-card {
@@ -1633,6 +1698,10 @@
     margin-top: 0;
   }
 
+  .projects-grid[data-count="3"] .project-card:last-child {
+    grid-column: span 12;
+  }
+
   .project-card--5,
   .project-card--6 {
     grid-column: span 6;
@@ -1763,6 +1832,25 @@
 
   .work__intro {
     padding-left: 1.25rem;
+  }
+
+  .project-filters {
+    gap: 0.5rem;
+  }
+
+  .project-filter {
+    flex: 1 1 calc(50% - 0.5rem);
+    justify-content: space-between;
+    padding: 0.75rem 0.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  .projects-section-heading {
+    margin-top: 2.75rem;
+  }
+
+  .projects-section-heading h3 {
+    font-size: clamp(1.65rem, 7.5vw, 2.4rem);
   }
 
   .projects-grid {

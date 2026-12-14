@@ -67,6 +67,19 @@ export const translations = {
       contactCta: "Conversemos",
       emailSubject: "Hablemos sobre",
       artworkAlt: "Proyecto",
+      filterLabel: "Filtrar proyectos por categoría",
+      filters: {
+        web: "Web",
+        spatial: "Render 3D",
+        design: "Diseño y marca",
+        all: "Todos los proyectos",
+      },
+      sectionTitles: {
+        web: "Proyectos web",
+        spatial: "Renderizado 3D y espacios comerciales",
+        design: "Diseño industrial e identidad de marca",
+        all: "Todos los proyectos",
+      },
     },
     contact: {
       label: "Contacto",
@@ -146,6 +159,19 @@ export const translations = {
       contactCta: "Let's talk",
       emailSubject: "Let's talk about",
       artworkAlt: "Project",
+      filterLabel: "Filter projects by category",
+      filters: {
+        web: "Web projects",
+        spatial: "3D & spaces",
+        design: "Design & branding",
+        all: "All projects",
+      },
+      sectionTitles: {
+        web: "Selected web projects",
+        spatial: "3D rendering & retail spaces",
+        design: "Industrial design & brand identity",
+        all: "All projects",
+      },
     },
     contact: {
       label: "Contact",

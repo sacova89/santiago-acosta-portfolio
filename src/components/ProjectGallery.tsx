@@ -7,18 +7,26 @@ import {
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useState, type PointerEvent } from "react";
-import { projectsByLanguage, type Project } from "../data/portfolio";
+import { projectsByLanguage, type Project, type ProjectSection } from "../data/portfolio";
 import { translations } from "../data/translations";
 import { useLanguage } from "../i18n";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { Button } from "./ui/button";
 
+type ProjectFilter = ProjectSection | "all";
+const projectFilters: ProjectFilter[] = ["web", "spatial", "design", "all"];
+
 export function ProjectGallery() {
   const [cursorVisible, setCursorVisible] = useState(false);
   const [selectedArt, setSelectedArt] = useState<Project["art"] | null>(null);
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("web");
   const { language } = useLanguage();
   const projects = projectsByLanguage[language];
   const copy = translations[language].projects;
+  const visibleProjects =
+    activeFilter === "all"
+      ? projects
+      : projects.filter((project) => project.section === activeFilter);
   const selected = projects.find((project) => project.art === selectedArt) ?? null;
   const reduceMotion = useReducedMotion();
   const cursorX = useMotionValue(-100);
@@ -48,8 +56,34 @@ export function ProjectGallery() {
 
   return (
     <>
-      <div className="projects-grid">
-        {projects.map((project, index) => (
+      <div className="project-filters" role="group" aria-label={copy.filterLabel}>
+        {projectFilters.map((filter) => {
+          const count =
+            filter === "all"
+              ? projects.length
+              : projects.filter((project) => project.section === filter).length;
+
+          return (
+            <button
+              className={`project-filter ${activeFilter === filter ? "project-filter--active" : ""}`}
+              key={filter}
+              type="button"
+              aria-pressed={activeFilter === filter}
+              onClick={() => setActiveFilter(filter)}
+            >
+              <span>{copy.filters[filter]}</span>
+              <span className="project-filter__count">{String(count).padStart(2, "0")}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="projects-section-heading" aria-live="polite">
+        <h3>{copy.sectionTitles[activeFilter]}</h3>
+      </div>
+
+      <div className="projects-grid" data-count={visibleProjects.length}>
+        {visibleProjects.map((project, index) => (
           <motion.article
             className={`project-card project-card--${index + 1}`}
             key={project.art}

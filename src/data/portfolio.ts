@@ -1,5 +1,7 @@
 import { skillGroups } from "./cv";
 
+export type ProjectSection = "web" | "spatial" | "design";
+
 export type Project = {
   title: string;
   category:
@@ -12,6 +14,7 @@ export type Project = {
     | "Brand identity";
   description: string;
   role: string;
+  section: ProjectSection;
   art: "specialized" | "optimum" | "hr" | "greenriver" | "patprimo" | "koolkats";
   image?: string;
 };
@@ -20,18 +23,11 @@ export type Project = {
 // The layout, reveal animation, hover treatment, and modal will use it automatically.
 const spanishProjects: Project[] = [
   {
-    title: "Tienda Specialized · Pereira",
-    category: "Render",
-    description:
-      "Visualización 3D de espacios comerciales y mobiliario para la tienda Specialized en Pereira.",
-    role: "Modelado y renderizado 3D de tiendas y mobiliario.",
-    art: "specialized",
-  },
-  {
     title: "Optimum Ergo",
     category: "Web",
     description: "Diseño del sitio web y migración de información a Elementor.",
     role: "Diseño web y migración de información a Elementor.",
+    section: "web",
     art: "optimum",
   },
   {
@@ -39,6 +35,7 @@ const spanishProjects: Project[] = [
     category: "Web",
     description: "Diseño e implementación del sitio web para una empresa de software de RRHH.",
     role: "Diseño e implementación web.",
+    section: "web",
     art: "hr",
   },
   {
@@ -47,7 +44,17 @@ const spanishProjects: Project[] = [
     description:
       "Diseño, desarrollo y mantenimiento del sitio corporativo en WordPress y Elementor.",
     role: "Diseño y desarrollo web; mantenimiento y formularios condicionales.",
+    section: "web",
     art: "greenriver",
+  },
+  {
+    title: "Tienda Specialized · Pereira",
+    category: "Render",
+    description:
+      "Visualización 3D de espacios comerciales y mobiliario para la tienda Specialized en Pereira.",
+    role: "Modelado y renderizado 3D de tiendas y mobiliario.",
+    section: "spatial",
+    art: "specialized",
   },
   {
     title: "Patprimo · Montaje de mobiliario",
@@ -55,6 +62,7 @@ const spanishProjects: Project[] = [
     description:
       "Coordinación del diseño y producción de mobiliario, planimetrías y supervisión de instalación.",
     role: "Diseño, coordinación de producción y supervisión de instalación.",
+    section: "design",
     art: "patprimo",
   },
   {
@@ -62,24 +70,18 @@ const spanishProjects: Project[] = [
     category: "Marca",
     description: "Proyecto de identidad de marca.",
     role: "Diseño de marca.",
+    section: "design",
     art: "koolkats",
   },
 ];
 
 const englishProjects: Project[] = [
   {
-    title: "Specialized Store · Pereira",
-    category: "Rendering",
-    description:
-      "3D visualization of commercial spaces and furniture for the Specialized store in Pereira.",
-    role: "3D modeling and rendering of retail spaces and furniture.",
-    art: "specialized",
-  },
-  {
     title: "Optimum Ergo",
     category: "Web",
     description: "Website design and content migration to Elementor.",
     role: "Website design and content migration to Elementor.",
+    section: "web",
     art: "optimum",
   },
   {
@@ -87,6 +89,7 @@ const englishProjects: Project[] = [
     category: "Web",
     description: "Website design and implementation for an HR software company.",
     role: "Website design and implementation.",
+    section: "web",
     art: "hr",
   },
   {
@@ -95,7 +98,17 @@ const englishProjects: Project[] = [
     description:
       "Design, development, and maintenance of the corporate website in WordPress and Elementor.",
     role: "Web design and development, maintenance, and conditional forms.",
+    section: "web",
     art: "greenriver",
+  },
+  {
+    title: "Specialized Store · Pereira",
+    category: "Rendering",
+    description:
+      "3D visualization of commercial spaces and furniture for the Specialized store in Pereira.",
+    role: "3D modeling and rendering of retail spaces and furniture.",
+    section: "spatial",
+    art: "specialized",
   },
   {
     title: "Patprimo · Furniture installation",
@@ -103,6 +116,7 @@ const englishProjects: Project[] = [
     description:
       "Furniture design and production coordination, technical drawings, and installation supervision.",
     role: "Design, production coordination, and installation supervision.",
+    section: "design",
     art: "patprimo",
   },
   {
@@ -110,6 +124,7 @@ const englishProjects: Project[] = [
     category: "Brand identity",
     description: "Brand identity project.",
     role: "Brand design.",
+    section: "design",
     art: "koolkats",
   },
 ];
