@@ -17,25 +17,20 @@ SECTIONS:
 
 TECH: React + Tailwind, use framer-motion for animations, respect prefers-reduced-motion, fully responsive and mobile-friendly, smooth scrolling. Make it feel bold, editorial and memorable, not a template.
 
-This project was built with [Lovable](https://lovable.dev).
+## Sitio publicado
 
-**Live app**: https://santiago-acosta-portfolio.lovable.app
+Visita el [portafolio de Santiago Acosta](https://sacova89.github.io/santiago-acosta-portfolio/).
 
-## Build with Lovable
+## Desarrollo local
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2636f028-cace-4758-bb98-ab2608f11373).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requiere Node.js y Bun.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
+
+Para validar el proyecto, ejecuta `bun run test` y `bun run build`.
+
+Los cambios enviados a `main` se compilan y publican en GitHub Pages mediante GitHub Actions.
+En la configuración del repositorio, selecciona **Settings → Pages → Source: GitHub Actions** para habilitar la publicación inicial.

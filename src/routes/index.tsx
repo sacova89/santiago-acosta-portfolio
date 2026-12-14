@@ -9,6 +9,8 @@ import { Marquee } from "../components/Marquee";
 import { ProjectGallery } from "../components/ProjectGallery";
 import { Reveal } from "../components/Reveal";
 
+const portfolioUrl = "https://sacova89.github.io/santiago-acosta-portfolio/";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -27,11 +29,11 @@ export const Route = createFileRoute("/")({
         content:
           "Frontend Web Developer especializado en WordPress y Elementor, con formación en Diseño Industrial. Experiencia, proyectos y contacto en Bogotá.",
       },
-      { property: "og:url", content: "https://santiago-acosta-portfolio.lovable.app/" },
+      { property: "og:url", content: portfolioUrl },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://santiago-acosta-portfolio.lovable.app/" }],
+    links: [{ rel: "canonical", href: portfolioUrl }],
   }),
   component: Index,
 });
