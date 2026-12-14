@@ -1,7 +1,13 @@
-import { education, experience, languages, skillGroups } from "../data/cv";
+import { cvContent } from "../data/cv";
+import { useLanguage } from "../i18n";
+import { translations } from "../data/translations";
 import { Reveal } from "./Reveal";
 
 export function Experience() {
+  const { language } = useLanguage();
+  const copy = translations[language].experience;
+  const { experience } = cvContent[language];
+
   return (
     <section
       className="cv-section section-space page-shell"
@@ -10,13 +16,13 @@ export function Experience() {
     >
       <Reveal className="section-kicker">
         <span>03</span>
-        <span>Experiencia</span>
+        <span>{copy.label}</span>
         <span className="section-kicker__line" />
-        <span>WordPress · Diseño Industrial</span>
+        <span>{copy.kicker}</span>
       </Reveal>
       <Reveal>
         <h2 className="section-title" id="experience-title">
-          Experiencia <span className="text-accent">profesional.</span>
+          {copy.titleFirst} <span className="text-accent">{copy.titleAccent}</span>
         </h2>
       </Reveal>
       <div className="cv-timeline">
@@ -43,6 +49,10 @@ export function Experience() {
 }
 
 export function Skills() {
+  const { language } = useLanguage();
+  const copy = translations[language].skills;
+  const { skillGroups } = cvContent[language];
+
   return (
     <section
       className="cv-section section-space page-shell"
@@ -51,13 +61,13 @@ export function Skills() {
     >
       <Reveal className="section-kicker">
         <span>04</span>
-        <span>Habilidades</span>
+        <span>{copy.label}</span>
         <span className="section-kicker__line" />
-        <span>Herramientas y tecnologías</span>
+        <span>{copy.kicker}</span>
       </Reveal>
       <Reveal>
         <h2 className="section-title" id="skills-title">
-          Habilidades <span className="text-accent">técnicas.</span>
+          {copy.titleFirst} <span className="text-accent">{copy.titleAccent}</span>
         </h2>
       </Reveal>
       <div className="cv-skills">
@@ -77,6 +87,10 @@ export function Skills() {
 }
 
 export function Education() {
+  const { language } = useLanguage();
+  const copy = translations[language].education;
+  const { education, languages } = cvContent[language];
+
   return (
     <section
       className="cv-section section-space page-shell"
@@ -85,13 +99,13 @@ export function Education() {
     >
       <Reveal className="section-kicker">
         <span>05</span>
-        <span>Formación</span>
+        <span>{copy.label}</span>
         <span className="section-kicker__line" />
-        <span>Educación e idiomas</span>
+        <span>{copy.kicker}</span>
       </Reveal>
       <Reveal>
         <h2 className="section-title" id="education-title">
-          Formación <span className="text-accent">académica.</span>
+          {copy.titleFirst} <span className="text-accent">{copy.titleAccent}</span>
         </h2>
       </Reveal>
       <div className="cv-education">
@@ -106,7 +120,7 @@ export function Education() {
         ))}
       </div>
       <Reveal className="cv-languages">
-        <h3>Idiomas</h3>
+        <h3>{copy.languages}</h3>
         <dl>
           {languages.map((language) => (
             <div key={language.name}>

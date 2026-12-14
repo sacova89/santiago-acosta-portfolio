@@ -1,4 +1,6 @@
 import type { Project } from "../data/portfolio";
+import { translations } from "../data/translations";
+import { useLanguage } from "../i18n";
 
 const artworkWords: Record<Project["art"], string> = {
   specialized: "SPECIALIZED",
@@ -18,10 +20,17 @@ export function ProjectArtwork({
   index: number;
   expanded?: boolean;
 }) {
+  const { language } = useLanguage();
+  const copy = translations[language].projects;
+
   if (project.image) {
     return (
       <div className={`project-art project-art--image ${expanded ? "project-art--expanded" : ""}`}>
-        <img src={project.image} alt={`Proyecto ${project.title}`} className="project-art__image" />
+        <img
+          src={project.image}
+          alt={`${copy.artworkAlt} ${project.title}`}
+          className="project-art__image"
+        />
       </div>
     );
   }

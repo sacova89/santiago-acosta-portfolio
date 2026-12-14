@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { education, experience, skillGroups, stats } from "../data/cv";
+import { cvContent, education, experience, skillGroups, stats } from "../data/cv";
 import { projects, skills } from "../data/portfolio";
 
 describe("Verified CV facts", () => {
@@ -11,6 +11,9 @@ describe("Verified CV facts", () => {
   });
   it("uses the supplied installation-trip counter of +45", () => {
     expect(stats[2]?.value).toBe(45);
+  });
+  it("keeps the same verified counter values in the English CV", () => {
+    expect(cvContent.en.stats.map(({ value }) => value)).toEqual([4, 6, 45]);
   });
   it("lists employment periods newest first without invented dates", () => {
     expect(experience.map((job) => job.period)).toEqual([

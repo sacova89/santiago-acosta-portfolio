@@ -7,13 +7,19 @@ import {
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useState, type PointerEvent } from "react";
-import { projects, type Project } from "../data/portfolio";
+import { projectsByLanguage, type Project } from "../data/portfolio";
+import { translations } from "../data/translations";
+import { useLanguage } from "../i18n";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { Button } from "./ui/button";
 
 export function ProjectGallery() {
   const [cursorVisible, setCursorVisible] = useState(false);
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [selectedArt, setSelectedArt] = useState<Project["art"] | null>(null);
+  const { language } = useLanguage();
+  const projects = projectsByLanguage[language];
+  const copy = translations[language].projects;
+  const selected = projects.find((project) => project.art === selectedArt) ?? null;
   const reduceMotion = useReducedMotion();
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -25,7 +31,7 @@ export function ProjectGallery() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") setSelectedArt(null);
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
@@ -46,7 +52,7 @@ export function ProjectGallery() {
         {projects.map((project, index) => (
           <motion.article
             className={`project-card project-card--${index + 1}`}
-            key={project.title}
+            key={project.art}
             initial={reduceMotion ? false : { opacity: 0, y: 70 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
@@ -60,8 +66,8 @@ export function ProjectGallery() {
               type="button"
               variant="ghost"
               className="project-card__button h-auto whitespace-normal rounded-none shadow-none"
-              aria-label={`Ver proyecto ${project.title}`}
-              onClick={() => setSelected(project)}
+              aria-label={`${copy.viewProject}: ${project.title}`}
+              onClick={() => setSelectedArt(project.art)}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setCursorVisible(true);
               }}
@@ -97,7 +103,7 @@ export function ProjectGallery() {
             exit={{ scale: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            Ver <ArrowUpRight size={20} strokeWidth={1.7} />
+            {copy.cursorLabel} <ArrowUpRight size={20} strokeWidth={1.7} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -107,7 +113,7 @@ export function ProjectGallery() {
           <motion.div
             className="project-modal"
             role="presentation"
-            onClick={() => setSelected(null)}
+            onClick={() => setSelectedArt(null)}
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -127,25 +133,29 @@ export function ProjectGallery() {
                 variant="ghost"
                 className="project-modal__close p-0 shadow-none"
                 type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Cerrar proyecto"
+                onClick={() => setSelectedArt(null)}
+                aria-label={copy.closeProject}
                 autoFocus
               >
                 <X size={22} />
               </Button>
-              <ProjectArtwork project={selected} index={projects.indexOf(selected)} expanded />
+              <ProjectArtwork
+                project={selected}
+                index={projects.findIndex((project) => project.art === selected.art)}
+                expanded
+              />
               <div className="project-modal__content">
                 <span className="project-card__tag">{selected.category}</span>
                 <h3 id="project-dialog-title">{selected.title}</h3>
                 <p>{selected.description}</p>
                 <div className="project-modal__role">
-                  <span>Mi aporte</span>
+                  <span>{copy.contribution}</span>
                   <p>{selected.role}</p>
                 </div>
                 <a
-                  href={`mailto:diproyectoscom@gmail.com?subject=Hablemos sobre ${selected.title}`}
+                  href={`mailto:diproyectoscom@gmail.com?subject=${encodeURIComponent(`${copy.emailSubject} ${selected.title}`)}`}
                 >
-                  Conversemos <ArrowRight size={18} />
+                  {copy.contactCta} <ArrowRight size={18} />
                 </a>
               </div>
             </motion.div>

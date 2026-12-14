@@ -8,6 +8,8 @@ import { Hero } from "../components/Hero";
 import { Marquee } from "../components/Marquee";
 import { ProjectGallery } from "../components/ProjectGallery";
 import { Reveal } from "../components/Reveal";
+import { LanguageProvider, useLanguage } from "../i18n";
+import { translations } from "../data/translations";
 
 const portfolioUrl = "https://sacova89.github.io/santiago-acosta-portfolio/";
 
@@ -48,9 +50,20 @@ function CircuitDivider() {
 
 function Index() {
   return (
+    <LanguageProvider>
+      <PortfolioPage />
+    </LanguageProvider>
+  );
+}
+
+function PortfolioPage() {
+  const { language } = useLanguage();
+  const copy = translations[language];
+
+  return (
     <div className="site-shell">
       <Header />
-      <main>
+      <main lang={language}>
         <Hero />
         <CircuitDivider />
 
@@ -61,22 +74,20 @@ function Index() {
         >
           <Reveal className="section-kicker">
             <span>01</span>
-            <span>Trabajo seleccionado</span>
+            <span>{copy.work.label}</span>
             <span className="section-kicker__line" />
-            <span>Web · Render · Diseño</span>
+            <span>{copy.work.kicker}</span>
           </Reveal>
           <div className="work__heading">
             <Reveal>
               <h2 className="section-title" id="work-title">
-                Ideas hechas
+                {copy.work.titleFirst}
                 <br />
-                <span className="text-accent">para conectar.</span>
+                <span className="text-accent">{copy.work.titleAccent}</span>
               </h2>
             </Reveal>
             <Reveal className="work__intro" delay={0.12}>
-              <p>
-                Proyectos seleccionados de visualización 3D, diseño y desarrollo web e industria.
-              </p>
+              <p>{copy.work.description}</p>
             </Reveal>
           </div>
           <ProjectGallery />

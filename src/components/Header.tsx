@@ -1,16 +1,19 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Languages, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-
-const links = [
-  { label: "Trabajo", href: "#trabajo" },
-  { label: "Sobre mí", href: "#sobre-mi" },
-  { label: "Contacto", href: "#contacto" },
-];
+import { useLanguage } from "../i18n";
+import { translations } from "../data/translations";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const { language, setLanguage } = useLanguage();
+  const copy = translations[language];
+  const links = [
+    { label: copy.header.work, href: "#trabajo" },
+    { label: copy.header.about, href: "#sobre-mi" },
+    { label: copy.header.contact, href: "#contacto" },
+  ];
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -28,13 +31,13 @@ export function Header() {
       transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="site-header__inner page-shell">
-        <a className="brand" href="#inicio" aria-label="Santiago Acosta, volver al inicio">
+        <a className="brand" href="#inicio" aria-label={copy.header.home}>
           <span>santiago</span>
           <span className="brand__slash">/</span>
           <span>acosta</span>
         </a>
 
-        <nav className="desktop-nav" aria-label="Navegación principal">
+        <nav className="desktop-nav" aria-label={copy.header.navigation}>
           {links.map((link, index) => (
             <a key={link.href} href={link.href} className="nav-link">
               <span className="nav-link__index">0{index + 1}</span>
@@ -43,16 +46,31 @@ export function Header() {
           ))}
         </nav>
 
+        <button
+          className="language-toggle"
+          type="button"
+          aria-label={copy.header.changeLanguage}
+          aria-pressed={language === "en"}
+          onClick={() => setLanguage(language === "es" ? "en" : "es")}
+        >
+          <Languages size={16} aria-hidden="true" />
+          <span className={language === "es" ? "language-toggle__active" : undefined}>ES</span>
+          <span className="language-toggle__divider" aria-hidden="true">
+            /
+          </span>
+          <span className={language === "en" ? "language-toggle__active" : undefined}>EN</span>
+        </button>
+
         <a className="header-status" href="#contacto">
           <span className="status-dot" />
-          Disponible
+          {copy.header.available}
           <ArrowUpRight size={15} strokeWidth={1.8} />
         </a>
 
         <button
           className="menu-toggle"
           type="button"
-          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-label={menuOpen ? copy.header.closeMenu : copy.header.openMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
@@ -66,7 +84,7 @@ export function Header() {
           <motion.nav
             id="mobile-navigation"
             className="mobile-nav"
-            aria-label="Navegación móvil"
+            aria-label={copy.header.mobileNavigation}
             initial={reduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}

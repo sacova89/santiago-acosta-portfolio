@@ -1,9 +1,12 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useRef, type PointerEvent } from "react";
+import { cvContent } from "../data/cv";
+import { translations } from "../data/translations";
+import { useLanguage } from "../i18n";
 import { Reveal } from "./Reveal";
 
-function MagneticEmail() {
+function MagneticEmail({ subject }: { subject: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
@@ -27,7 +30,7 @@ function MagneticEmail() {
     <motion.a
       ref={ref}
       className="contact__email"
-      href="mailto:diproyectoscom@gmail.com"
+      href={`mailto:diproyectoscom@gmail.com?subject=${encodeURIComponent(subject)}`}
       onPointerMove={handleMove}
       onPointerLeave={reset}
       style={reduceMotion ? {} : { x: springX, y: springY }}
@@ -39,6 +42,9 @@ function MagneticEmail() {
 }
 
 export function Contact() {
+  const { language } = useLanguage();
+  const copy = translations[language];
+
   return (
     <section
       className="contact section-space page-shell"
@@ -47,27 +53,27 @@ export function Contact() {
     >
       <Reveal className="section-kicker">
         <span>06</span>
-        <span>Contacto</span>
+        <span>{copy.contact.label}</span>
         <span className="section-kicker__line" />
         <span>WordPress · Elementor</span>
       </Reveal>
 
       <Reveal>
         <h2 className="contact__title" id="contact-title">
-          ¿Hacemos algo
+          {copy.contact.titleFirst}
           <br />
-          <span className="text-accent">juntos?</span>
+          <span className="text-accent">{copy.contact.titleAccent}</span>
         </h2>
       </Reveal>
 
       <Reveal className="contact__email-wrap" delay={0.12}>
-        <span className="contact__label">Disponible para proyectos WordPress y Elementor</span>
-        <MagneticEmail />
+        <span className="contact__label">{copy.contact.available}</span>
+        <MagneticEmail subject={copy.projects.emailSubject} />
       </Reveal>
 
       <div className="contact__details">
         <Reveal className="contact__direct">
-          <span className="contact__label">También puedes llamarme</span>
+          <span className="contact__label">{copy.contact.call}</span>
           <a href="tel:+573188474126">+57 318 847 4126</a>
         </Reveal>
         <Reveal className="contact__socials" delay={0.1}>
@@ -88,12 +94,16 @@ export function Contact() {
 }
 
 export function Footer() {
+  const { language } = useLanguage();
+  const identity = cvContent[language].identity;
+  const copy = translations[language].contact;
+
   return (
     <footer className="footer page-shell">
       <p>© 2026 Santiago Acosta · Bogotá, Colombia</p>
-      <p className="footer__note">Frontend Web Developer | WordPress Developer</p>
-      <a href="#inicio" aria-label="Volver al inicio">
-        Volver arriba <ArrowUp size={16} />
+      <p className="footer__note">{identity.title}</p>
+      <a href="#inicio" aria-label={copy.backToTopAria}>
+        {copy.backToTop} <ArrowUp size={16} />
       </a>
     </footer>
   );

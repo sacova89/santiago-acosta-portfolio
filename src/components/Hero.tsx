@@ -9,17 +9,20 @@ import {
 import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { useRef, type PointerEvent } from "react";
 import { CircuitMark } from "./CircuitMark";
-import { identity } from "../data/cv";
+import { cvContent } from "../data/cv";
+import { useLanguage } from "../i18n";
+import { translations } from "../data/translations";
 import { Button } from "./ui/button";
 
-const titleWords = [
-  { word: "Diseño", accent: false, line: 1 },
-  { word: "que", accent: false, line: 1 },
-  { word: "se", accent: false, line: 2 },
-  { word: "conecta.", accent: true, line: 2 },
-];
-
 export function Hero() {
+  const { language } = useLanguage();
+  const copy = translations[language];
+  const identity = cvContent[language].identity;
+  const titleWords = [
+    ...copy.hero.titleLineOne.map((word) => ({ word, accent: false, line: 1 })),
+    ...(copy.hero.titleLineTwo ? [{ word: copy.hero.titleLineTwo, accent: false, line: 2 }] : []),
+    { word: copy.hero.titleAccent, accent: true, line: 2 },
+  ];
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
@@ -59,7 +62,7 @@ export function Hero() {
     >
       <div className="hero__grid" aria-hidden="true" />
       <div className="hero__edition" aria-hidden="true">
-        PORTAFOLIO — 2026
+        {copy.hero.edition}
       </div>
 
       <div className="hero__layout">
@@ -74,7 +77,7 @@ export function Hero() {
             {identity.title}
           </motion.div>
 
-          <h1 className="hero__title" id="hero-title" aria-label="Diseño que se conecta.">
+          <h1 className="hero__title" id="hero-title" aria-label={copy.hero.titleAccessible}>
             {[1, 2].map((line) => (
               <span className="hero__title-line" key={line} aria-hidden="true">
                 {titleWords
@@ -115,12 +118,12 @@ export function Hero() {
             <div className="hero__actions">
               <Button asChild className="button-primary h-auto shadow-none">
                 <a href="#trabajo">
-                  Ver mi trabajo <ArrowDownRight size={20} strokeWidth={1.8} />
+                  {copy.hero.viewWork} <ArrowDownRight size={20} strokeWidth={1.8} />
                 </a>
               </Button>
               <Button asChild variant="link" className="hero__cv-link">
                 <a href={identity.cvHref} download>
-                  Descargar CV <Download size={18} />
+                  {copy.hero.downloadCv} <Download size={18} />
                 </a>
               </Button>
             </div>
@@ -149,15 +152,15 @@ export function Hero() {
       >
         <div className="hero__location">
           <span className="status-dot" />
-          Bogotá, Colombia
+          {identity.location}
         </div>
-        <a className="scroll-cue" href="#trabajo" aria-label="Desplazarse al trabajo seleccionado">
-          <span>Desliza para explorar</span>
+        <a className="scroll-cue" href="#trabajo" aria-label={copy.hero.scroll}>
+          <span>{copy.hero.scroll}</span>
           <span className="scroll-cue__icon">
             <ArrowDown size={17} />
           </span>
         </a>
-        <span className="hero__discipline">Diseño Industrial × Frontend</span>
+        <span className="hero__discipline">{copy.hero.discipline}</span>
       </motion.div>
     </section>
   );
