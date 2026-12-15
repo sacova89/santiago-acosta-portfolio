@@ -15,24 +15,39 @@ describe("project gallery sections", () => {
 
     expect(screen.getByRole("heading", { name: "Proyectos web" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Optimum Ergo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Proyecto Optimum Ergo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Proyecto HR Software Finder" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Proyecto GreenRiver Technology World" }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Tienda Specialized · Pereira" })).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: /Render 3D\s*0?1/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Render 3D\s*0?2/ }));
     expect(
       screen.getByRole("heading", { name: "Renderizado 3D y espacios comerciales" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Tienda Specialized · Pereira" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Proyecto Tienda Specialized · Pereira" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Stand promocional" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Proyecto Stand promocional" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Cambiar idioma a inglés" }));
     expect(
       screen.getByRole("heading", { name: "3D rendering & retail spaces" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Project Promotional booth" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Web projects\s*0?3/ }));
 
     expect(screen.getByRole("heading", { name: "Selected web projects" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "HR Software Finder" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Project HR Software Finder" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Specialized Store · Pereira" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Design & branding\s*0?2/ }));
+    expect(screen.getByRole("img", { name: "Project Kool Kats" })).toBeInTheDocument();
   });
 });

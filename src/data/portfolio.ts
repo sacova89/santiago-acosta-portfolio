@@ -1,3 +1,9 @@
+import greenriverImage from "../../images/greenriver.png";
+import hrSoftwareFinderImage from "../../images/hrsoftwarefinder.png";
+import koolKatsImage from "../../images/kool kats.png";
+import optimumErgoImage from "../../images/optimumergo.png";
+import specializedImage from "../../images/specialized.png";
+import standPromoImage from "../../images/stand promo.png";
 import { skillGroups } from "./cv";
 
 export type ProjectSection = "web" | "spatial" | "design";
@@ -15,12 +21,11 @@ export type Project = {
   description: string;
   role: string;
   section: ProjectSection;
-  art: "specialized" | "optimum" | "hr" | "greenriver" | "patprimo" | "koolkats";
+  art: "specialized" | "optimum" | "hr" | "greenriver" | "patprimo" | "koolkats" | "stand";
   image?: string;
 };
 
-// To replace an artwork with a final image, add image: "/images/project-name.jpg".
-// The layout, reveal animation, hover treatment, and modal will use it automatically.
+// Imported images are bundled with the site so they work with the GitHub Pages base path.
 const spanishProjects: Project[] = [
   {
     title: "Optimum Ergo",
@@ -29,6 +34,7 @@ const spanishProjects: Project[] = [
     role: "Diseño web y migración de información a Elementor.",
     section: "web",
     art: "optimum",
+    image: optimumErgoImage,
   },
   {
     title: "HR Software Finder",
@@ -37,6 +43,7 @@ const spanishProjects: Project[] = [
     role: "Diseño e implementación web.",
     section: "web",
     art: "hr",
+    image: hrSoftwareFinderImage,
   },
   {
     title: "GreenRiver Technology World",
@@ -46,6 +53,7 @@ const spanishProjects: Project[] = [
     role: "Diseño y desarrollo web; mantenimiento y formularios condicionales.",
     section: "web",
     art: "greenriver",
+    image: greenriverImage,
   },
   {
     title: "Tienda Specialized · Pereira",
@@ -55,6 +63,16 @@ const spanishProjects: Project[] = [
     role: "Modelado y renderizado 3D de tiendas y mobiliario.",
     section: "spatial",
     art: "specialized",
+    image: specializedImage,
+  },
+  {
+    title: "Stand promocional",
+    category: "Render",
+    description: "Propuesta visual de un stand comercial y su mobiliario.",
+    role: "Modelado y renderizado 3D de un espacio promocional.",
+    section: "spatial",
+    art: "stand",
+    image: standPromoImage,
   },
   {
     title: "Patprimo · Montaje de mobiliario",
@@ -72,6 +90,7 @@ const spanishProjects: Project[] = [
     role: "Diseño de marca.",
     section: "design",
     art: "koolkats",
+    image: koolKatsImage,
   },
 ];
 
@@ -83,6 +102,7 @@ const englishProjects: Project[] = [
     role: "Website design and content migration to Elementor.",
     section: "web",
     art: "optimum",
+    image: optimumErgoImage,
   },
   {
     title: "HR Software Finder",
@@ -91,6 +111,7 @@ const englishProjects: Project[] = [
     role: "Website design and implementation.",
     section: "web",
     art: "hr",
+    image: hrSoftwareFinderImage,
   },
   {
     title: "GreenRiver Technology World",
@@ -100,6 +121,7 @@ const englishProjects: Project[] = [
     role: "Web design and development, maintenance, and conditional forms.",
     section: "web",
     art: "greenriver",
+    image: greenriverImage,
   },
   {
     title: "Specialized Store · Pereira",
@@ -109,6 +131,16 @@ const englishProjects: Project[] = [
     role: "3D modeling and rendering of retail spaces and furniture.",
     section: "spatial",
     art: "specialized",
+    image: specializedImage,
+  },
+  {
+    title: "Promotional booth",
+    category: "Rendering",
+    description: "Visual concept for a commercial booth and its furniture.",
+    role: "3D modeling and rendering of a promotional space.",
+    section: "spatial",
+    art: "stand",
+    image: standPromoImage,
   },
   {
     title: "Patprimo · Furniture installation",
@@ -126,6 +158,7 @@ const englishProjects: Project[] = [
     role: "Brand design.",
     section: "design",
     art: "koolkats",
+    image: koolKatsImage,
   },
 ];
 

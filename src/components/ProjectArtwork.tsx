@@ -9,6 +9,7 @@ const artworkWords: Record<Project["art"], string> = {
   greenriver: "GREENRIVER",
   patprimo: "PATPRIMO",
   koolkats: "KOOL KATS",
+  stand: "PROMOTIONAL BOOTH",
 };
 
 export function ProjectArtwork({
@@ -30,6 +31,8 @@ export function ProjectArtwork({
           src={project.image}
           alt={`${copy.artworkAlt} ${project.title}`}
           className="project-art__image"
+          loading="lazy"
+          decoding="async"
         />
       </div>
     );
